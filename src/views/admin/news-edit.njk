@@ -1,0 +1,56 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h1>{% if post %}Редактирование новости #{{ post.id }}{% else %}Новая статья{% endif %}</h1>
+  <a class="btn btn-secondary btn-sm" href="/admin/news">← К списку новостей</a>
+</div>
+
+<form class="card" id="newsEditorForm" data-news-id="{% if post %}{{ post.id }}{% endif %}">
+  <div class="form-group">
+    <label class="form-label" for="newsTitle">Заголовок *</label>
+    <input class="form-control" id="newsTitle" name="title" type="text" required maxlength="200" value="{% if post %}{{ post.title }}{% endif %}">
+  </div>
+
+  <div class="form-grid-2">
+    <div class="form-group">
+      <label class="form-label" for="newsSlug">Slug (можно оставить пустым для автогенерации)</label>
+      <input class="form-control" id="newsSlug" name="slug" type="text" maxlength="140" value="{% if post %}{{ post.slug }}{% endif %}">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="newsStatus">Статус</label>
+      <select class="form-control" id="newsStatus" name="status">
+        <option value="draft" {% if not post or post.status == 'draft' %}selected{% endif %}>Черновик (draft)</option>
+        <option value="published" {% if post and post.status == 'published' %}selected{% endif %}>Опубликовано (published)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="newsCover">Обложка (опционально)</label>
+    <select class="form-control" id="newsCover" name="coverMediaId">
+      <option value="">— Без обложки —</option>
+      {% for m in mediaList %}
+      <option value="{{ m.id }}" {% if post and post.coverMediaId == m.id %}selected{% endif %}>{{ m.originalName }}</option>
+      {% endfor %}
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="newsExcerpt">Краткое описание (анонс) *</label>
+    <textarea class="form-control" id="newsExcerpt" name="excerpt" rows="2" required maxlength="450">{% if post %}{{ post.excerpt }}{% endif %}</textarea>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label" for="newsBody">Текст статьи * (абзацы через пустую строку, ## подзаголовок, - список)</label>
+    <textarea class="form-control" id="newsBody" name="body" rows="12" required maxlength="30000">{% if post %}{{ post.body }}{% endif %}</textarea>
+  </div>
+
+  <div class="inline-row">
+    <button class="btn btn-primary" type="submit">Сохранить новость</button>
+    {% if post and post.status == 'published' %}
+    <a class="btn btn-secondary" href="/news/{{ post.slug }}" target="_blank" rel="noopener noreferrer">Открыть на сайте ↗</a>
+    {% endif %}
+  </div>
+</form>
+{% endblock %}

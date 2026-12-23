@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{{ pageTitle }}</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/public.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <main class="login-wrap">
+    <div class="card login-card">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#533AFD"/>
+            <path d="M8.5 19.5L14 7.5L19.5 19.5H16.6L14 13.4L11.4 19.5H8.5Z" fill="#FFFFFF"/>
+            <circle cx="14" cy="18.2" r="2" fill="#00D4FF"/>
+          </svg>
+        </span>
+        <span>Azure Shop · CMS</span>
+      </div>
+      <h1>Вход в панель управления</h1>
+      <div id="loginError" class="alert alert-danger" hidden></div>
+
+      <form id="loginForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="loginInput">Логин</label>
+          <input class="form-control" id="loginInput" name="login" type="text" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="passwordInput">Пароль</label>
+          <input class="form-control" id="passwordInput" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-accent" type="submit" id="loginSubmitBtn">Войти в панель ›</button>
+      </form>
+
+      <p class="footnote"><a href="/">← Вернуться на сайт</a></p>
+    </div>
+  </main>
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

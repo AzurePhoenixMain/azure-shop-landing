@@ -1,0 +1,41 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h1>Медиабиблиотека</h1>
+</div>
+
+<form class="card" id="mediaUploadForm">
+  <h2>Загрузить новое изображение</h2>
+  <p class="news-meta">Поддерживаются JPEG, PNG, WebP и GIF размером до 5 МБ (автоматически оптимизируются в WebP; SVG запрещён).</p>
+  <div class="form-grid-2">
+    <div class="form-group">
+      <label class="form-label" for="mediaFileInput">Файл изображения *</label>
+      <input class="form-control" id="mediaFileInput" name="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" required>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="mediaAltInput">Описание (alt-текст)</label>
+      <input class="form-control" id="mediaAltInput" name="altText" type="text" maxlength="255" placeholder="Краткое описание картинки">
+    </div>
+  </div>
+  <button class="btn btn-primary btn-sm" type="submit" id="mediaUploadBtn">Загрузить и конвертировать в WebP</button>
+</form>
+
+<div class="section-tight">
+  <div class="media-grid">
+    {% for item in mediaList %}
+    <div class="media-item">
+      <div class="media-thumb">
+        <img src="{{ item.url }}" alt="{{ item.altText or item.originalName }}" loading="lazy">
+      </div>
+      <strong>{{ item.originalName }}</strong>
+      <div class="news-meta">{{ item.width }}×{{ item.height }} · {{ (item.sizeBytes / 1024) | round(1) }} КБ{% if item.isSeed %} · базовый{% endif %}</div>
+      <div class="inline-row">
+        <a class="btn btn-secondary btn-sm" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Открыть</a>
+        <button type="button" class="btn btn-danger btn-sm js-delete-media" data-media-id="{{ item.id }}">Удалить</button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

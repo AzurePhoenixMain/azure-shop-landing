@@ -1,0 +1,78 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h1>Страницы и тексты сайта</h1>
+    <p class="news-meta">Выберите нужную страницу — все изменения сохраняются в PostgreSQL и сразу видны на сайте.</p>
+  </div>
+  <a class="btn btn-secondary btn-sm" href="/admin/media">Загрузить новое фото</a>
+</div>
+
+<nav class="filter-bar" aria-label="Разделы контента">
+  {% for grp in groupedSections %}
+  <a
+    class="filter-pill {% if activeTab == grp.group %}is-active{% endif %}"
+    href="/admin/content?tab={{ grp.group }}"
+  >{{ grp.title }} <span class="tab-count">{{ grp.items.length }}</span></a>
+  {% endfor %}
+  <a
+    class="filter-pill {% if activeTab == 'all' %}is-active{% endif %}"
+    href="/admin/content?tab=all"
+  >Все разделы</a>
+</nav>
+
+<div class="admin-card-stack">
+  {% for grp in groupedSections %}
+  {% if activeTab == 'all' or activeTab == grp.group %}
+  <section class="card">
+    <div class="admin-card-head">
+      <h2>{{ grp.title }}</h2>
+      {% if grp.group == 'home' %}
+      <a class="btn btn-secondary btn-sm" href="/" target="_blank" rel="noopener noreferrer">Открыть главную ↗</a>
+      {% elseif grp.group == 'services' %}
+      <a class="btn btn-secondary btn-sm" href="/services" target="_blank" rel="noopener noreferrer">Открыть «Услуги» ↗</a>
+      {% elseif grp.group == 'about' %}
+      <a class="btn btn-secondary btn-sm" href="/about" target="_blank" rel="noopener noreferrer">Открыть «О нас» ↗</a>
+      {% elseif grp.group == 'contacts' %}
+      <a class="btn btn-secondary btn-sm" href="/contacts" target="_blank" rel="noopener noreferrer">Открыть «Контакты» ↗</a>
+      {% elseif grp.group == 'legal' %}
+      <a class="btn btn-secondary btn-sm" href="/privacy" target="_blank" rel="noopener noreferrer">Открыть /privacy ↗</a>
+      {% endif %}
+    </div>
+
+    <div class="admin-section-list">
+      {% for item in grp.items %}
+      <form class="admin-section-item js-section-form" data-section-key="{{ item.key }}">
+        <div class="form-group">
+          <label class="form-label" for="sec-{{ item.key }}">{{ item.label }} <span class="news-meta">({{ item.key }})</span></label>
+          {% if item.fieldType == 'single_line' %}
+          <input class="form-control" id="sec-{{ item.key }}" name="value" type="text" value="{{ item.value }}">
+          {% elseif item.fieldType == 'multiline' %}
+          <textarea class="form-control" id="sec-{{ item.key }}" name="value" rows="4">{{ item.value }}</textarea>
+          {% else %}
+          <div class="form-grid-2">
+            <select class="form-control" id="sec-{{ item.key }}" name="mediaId">
+              {% for m in mediaList %}
+              <option value="{{ m.id }}" {% if m.id == item.mediaId %}selected{% endif %}>{{ m.originalName }} ({{ m.width }}×{{ m.height }})</option>
+              {% endfor %}
+            </select>
+            <input class="form-control" name="value" type="text" value="{{ item.value }}" placeholder="Подпись / alt">
+          </div>
+          {% if item.mediaUrl %}
+          <div class="admin-img-mini">
+            <img src="{{ item.mediaUrl }}" alt="{{ item.value }}" loading="lazy">
+            <a class="news-meta" href="{{ item.mediaUrl }}" target="_blank" rel="noopener noreferrer">Открыть оригинал ↗</a>
+          </div>
+          {% endif %}
+          {% endif %}
+        </div>
+        <button class="btn btn-primary btn-sm" type="submit">Сохранить блок</button>
+      </form>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  {% endfor %}
+</div>
+{% endblock %}

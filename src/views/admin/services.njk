@@ -1,0 +1,101 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h1>Управление услугами</h1>
+  <a class="btn btn-secondary btn-sm" href="/services" target="_blank" rel="noopener noreferrer">Посмотреть на сайте</a>
+</div>
+
+<div class="admin-card-stack">
+  {% for srv in services %}
+  <form class="card js-service-form" data-service-id="{{ srv.id }}">
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">Название *</label>
+        <input class="form-control" name="title" type="text" value="{{ srv.title }}" required maxlength="140">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Slug (латиница) *</label>
+        <input class="form-control" name="slug" type="text" value="{{ srv.slug }}" required maxlength="80">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Описание *</label>
+      <textarea class="form-control" name="description" rows="2" required maxlength="2000">{{ srv.description }}</textarea>
+    </div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">Ориентир стоимости</label>
+        <input class="form-control" name="priceHint" type="text" value="{{ srv.priceHint }}" maxlength="80">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Иконка</label>
+        <select class="form-control" name="iconKey">
+          {% for key in iconKeys %}
+          <option value="{{ key }}" {% if key == srv.iconKey %}selected{% endif %}>{{ key }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">Кастомная картинка (опционально)</label>
+        <select class="form-control" name="mediaId">
+          <option value="">— Использовать встроенную иконку —</option>
+          {% for m in mediaList %}
+          <option value="{{ m.id }}" {% if m.id == srv.mediaId %}selected{% endif %}>{{ m.originalName }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Порядок сортировки</label>
+        <input class="form-control" name="sortOrder" type="number" min="0" value="{{ srv.sortOrder }}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="checkbox-row">
+        <input name="isActive" type="checkbox" {% if srv.isActive %}checked{% endif %}>
+        <span>Активна (видна на сайте)</span>
+      </label>
+    </div>
+    <div class="inline-row">
+      <button class="btn btn-primary btn-sm" type="submit">Сохранить</button>
+      <button class="btn btn-danger btn-sm js-delete-service" type="button" data-service-id="{{ srv.id }}">Удалить</button>
+    </div>
+  </form>
+  {% endfor %}
+
+  <form class="card" id="createServiceForm">
+    <h2>Добавить новую услугу</h2>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">Название *</label>
+        <input class="form-control" name="title" type="text" required maxlength="140">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Slug (например, custom-theme) *</label>
+        <input class="form-control" name="slug" type="text" required maxlength="80">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Описание *</label>
+      <textarea class="form-control" name="description" rows="2" required maxlength="2000"></textarea>
+    </div>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">Ориентир стоимости</label>
+        <input class="form-control" name="priceHint" type="text" maxlength="80" placeholder="от 5 000 ₽">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Иконка</label>
+        <select class="form-control" name="iconKey">
+          {% for key in iconKeys %}
+          <option value="{{ key }}">{{ key }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary btn-sm" type="submit">Создать услугу</button>
+  </form>
+</div>
+{% endblock %}

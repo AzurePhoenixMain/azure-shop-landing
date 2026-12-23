@@ -1,0 +1,66 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h1>Обзор панели управления</h1>
+  <div class="inline-row">
+    <a class="btn btn-secondary btn-sm" href="/" target="_blank" rel="noopener noreferrer">Открыть сайт</a>
+    <a class="btn btn-accent btn-sm" href="/admin/news/new">+ Добавить новость</a>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-num">{{ dashboard.counts.newLeads }} / {{ dashboard.counts.totalLeads }}</div>
+    <div class="kpi-label">Новых / всего заявок</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">{{ dashboard.counts.publishedNews }}</div>
+    <div class="kpi-label">Опубликованных новостей</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">{{ dashboard.counts.activeServices }}</div>
+    <div class="kpi-label">Активных услуг</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-num">{{ dashboard.counts.totalMedia }}</div>
+    <div class="kpi-label">Изображений в библиотеке</div>
+  </div>
+</div>
+
+<div class="admin-topbar">
+  <h2>Последние 5 заявок</h2>
+  <a class="btn btn-secondary btn-sm" href="/admin/leads">Все заявки →</a>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Имя</th>
+        <th>Контакт</th>
+        <th>Ниша / услуга</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if dashboard.recentLeads.length == 0 %}
+      <tr>
+        <td colspan="5">Заявок пока нет.</td>
+      </tr>
+      {% else %}
+      {% for lead in dashboard.recentLeads %}
+      <tr>
+        <td>{{ lead.id }}</td>
+        <td>{{ lead.name }}</td>
+        <td>{{ lead.contact }}</td>
+        <td>{{ lead.niche or '—' }}</td>
+        <td><span class="badge badge-{{ lead.status }}">{{ lead.statusLabel }}</span></td>
+      </tr>
+      {% endfor %}
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

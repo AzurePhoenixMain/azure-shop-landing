@@ -1,0 +1,74 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h1>Заявки с формы обратной связи ({{ leadsData.total }})</h1>
+  <a class="btn btn-secondary btn-sm" href="/api/admin/leads/export.csv">Скачать CSV</a>
+</div>
+
+<div class="filter-bar">
+  <a class="filter-pill {% if statusFilter == 'all' %}is-active{% endif %}" href="/admin/leads?status=all">Все</a>
+  <a class="filter-pill {% if statusFilter == 'new' %}is-active{% endif %}" href="/admin/leads?status=new">Новые</a>
+  <a class="filter-pill {% if statusFilter == 'in_progress' %}is-active{% endif %}" href="/admin/leads?status=in_progress">В работе</a>
+  <a class="filter-pill {% if statusFilter == 'done' %}is-active{% endif %}" href="/admin/leads?status=done">Закрытые</a>
+  <a class="filter-pill {% if statusFilter == 'archived' %}is-active{% endif %}" href="/admin/leads?status=archived">Архив</a>
+</div>
+
+<div class="admin-card-stack">
+  {% if leadsData.items.length == 0 %}
+  <div class="card">Заявок по выбранному фильтру нет.</div>
+  {% else %}
+  {% for lead in leadsData.items %}
+  <form class="card js-lead-form" data-lead-id="{{ lead.id }}">
+    <div class="admin-topbar">
+      <div>
+        <strong>#{{ lead.id }} · {{ lead.name }}</strong>
+        <span class="news-meta">({{ lead.contact }})</span>
+      </div>
+      <span class="badge badge-{{ lead.status }}">{{ lead.statusLabel }}</span>
+    </div>
+
+    {% if lead.niche %}
+    <p class="news-meta">Ниша / услуга: <strong>{{ lead.niche }}</strong></p>
+    {% endif %}
+    <p>{{ lead.message }}</p>
+    <p class="news-meta">
+      Создана: {{ lead.formattedCreatedAt }} · Согласие 152-ФЗ: {{ lead.consentVersion }} ({{ lead.formattedConsentAt }})
+    </p>
+
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">Статус</label>
+        <select class="form-control" name="status">
+          <option value="new" {% if lead.status == 'new' %}selected{% endif %}>Новая (new)</option>
+          <option value="in_progress" {% if lead.status == 'in_progress' %}selected{% endif %}>В работе (in_progress)</option>
+          <option value="done" {% if lead.status == 'done' %}selected{% endif %}>Закрыта (done)</option>
+          <option value="archived" {% if lead.status == 'archived' %}selected{% endif %}>Архив (archived)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Заметка администратора</label>
+        <input class="form-control" name="adminNote" type="text" value="{{ lead.adminNote }}" placeholder="Внутренний комментарий">
+      </div>
+    </div>
+
+    <div class="inline-row">
+      <button class="btn btn-primary btn-sm" type="submit">Сохранить</button>
+      <button class="btn btn-danger btn-sm js-delete-lead" type="button" data-lead-id="{{ lead.id }}">Удалить</button>
+    </div>
+  </form>
+  {% endfor %}
+  {% endif %}
+</div>
+
+{% if leadsData.totalPages > 1 %}
+<nav class="pagination" aria-label="Страницы заявок">
+  {% for p in range(1, leadsData.totalPages + 1) %}
+  <a
+    class="btn btn-sm {% if p == leadsData.page %}btn-accent{% else %}btn-secondary{% endif %}"
+    href="/admin/leads?status={{ statusFilter }}&page={{ p }}"
+  >{{ p }}</a>
+  {% endfor %}
+</nav>
+{% endif %}
+{% endblock %}
