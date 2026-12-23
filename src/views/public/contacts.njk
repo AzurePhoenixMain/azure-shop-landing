@@ -1,0 +1,94 @@
+{% extends "layouts/public.njk" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="cards-grid-2">
+      <div>
+        <div class="eyebrow">Контакты и запуск</div>
+        <h1 class="section-title">{{ sec('contacts.title', 'Контакты') }}</h1>
+        <p class="section-lead">{{ sec('contacts.intro') }}</p>
+
+        <ul class="contact-list">
+          <li class="contact-item">
+            <span>Telegram по запуску</span>
+            <a href="https://t.me/{{ contactHandle | replace('@', '') }}" target="_blank" rel="noopener noreferrer">
+              {{ contactHandle }} ↗
+            </a>
+          </li>
+          <li class="contact-item">
+            <span>Канал обновлений</span>
+            <a href="https://t.me/{{ channelHandle | replace('@', '') }}" target="_blank" rel="noopener noreferrer">
+              {{ channelHandle }} ↗
+            </a>
+          </li>
+          <li class="contact-item">
+            <span>Живое демо</span>
+            <a href="https://t.me/{{ demoHandle | replace('@', '') }}" target="_blank" rel="noopener noreferrer">
+              {{ demoHandle }} ↗
+            </a>
+          </li>
+          <li class="contact-item">
+            <span>Email</span>
+            <strong>{{ sec('contacts.email') }}</strong>
+          </li>
+          <li class="contact-item">
+            <span>Часы ответа</span>
+            <strong>{{ sec('contacts.work_hours') }}</strong>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Оставить заявку</h2>
+        <div id="leadFormAlert" class="alert" hidden></div>
+
+        <form id="leadForm" novalidate>
+          <div class="honeypot-field" aria-hidden="true">
+            <label for="leadWebsite">Website</label>
+            <input id="leadWebsite" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="leadName">Имя *</label>
+            <input class="form-control" id="leadName" name="name" type="text" required maxlength="100" placeholder="Например, Анна">
+            <div class="field-error" data-error-for="name"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="leadContact">Telegram @username, телефон или Email *</label>
+            <input class="form-control" id="leadContact" name="contact" type="text" required maxlength="120" placeholder="@username или +7 900 000-00-00">
+            <div class="field-error" data-error-for="contact"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="leadNiche">Ниша / интересующая услуга</label>
+            <input class="form-control" id="leadNiche" name="niche" type="text" maxlength="120" value="{{ prefillNiche }}" placeholder="Например, цветочная студия или кофейня">
+            <div class="field-error" data-error-for="niche"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="leadMessage">Задача / комментарий *</label>
+            <textarea class="form-control" id="leadMessage" name="message" rows="4" required maxlength="2000" placeholder="Сколько примерно товаров, нужен ли эквайринг и какие есть вопросы"></textarea>
+            <div class="field-error" data-error-for="message"></div>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-row">
+              <input id="leadConsent" name="consentAccepted" type="checkbox">
+              <span>
+                Я согласен(а) на обработку персональных данных в соответствии с
+                <a href="/privacy" target="_blank" rel="noopener noreferrer">Политикой конфиденциальности</a>
+                (152-ФЗ) *
+              </span>
+            </label>
+            <div class="field-error" data-error-for="consentAccepted"></div>
+          </div>
+
+          <button class="btn btn-accent btn-pill" type="submit" id="leadSubmitBtn">Отправить заявку ›</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

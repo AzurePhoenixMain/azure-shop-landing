@@ -1,0 +1,63 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="/">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <rect width="28" height="28" rx="8" fill="#533AFD"/>
+              <path d="M8.5 19.5L14 7.5L19.5 19.5H16.6L14 13.4L11.4 19.5H8.5Z" fill="#FFFFFF"/>
+              <circle cx="14" cy="18.2" r="2" fill="#00D4FF"/>
+            </svg>
+          </span>
+          <span>Azure Shop</span>
+        </a>
+        <p class="footer-desc">
+          Платформа автономных B2C интернет-магазинов в Telegram Mini App: выделенная база PostgreSQL, СБП, чеки 54-ФЗ и мобильная админка с разделением прав.
+        </p>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Разделы</h3>
+        <ul class="footer-links">
+          <li><a href="/">Главная</a></li>
+          <li><a href="/services">Услуги</a></li>
+          <li><a href="/about">О нас</a></li>
+          <li><a href="/news">Новости</a></li>
+          <li><a href="/contacts">Контакты</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-title">Каналы и документы</h3>
+        <ul class="footer-links">
+          <li>
+            <a href="https://t.me/{{ demoHandle | replace('@', '') }}" target="_blank" rel="noopener noreferrer">
+              Живое демо {{ demoHandle }}
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/{{ channelHandle | replace('@', '') }}" target="_blank" rel="noopener noreferrer">
+              Канал обновлений {{ channelHandle }}
+            </a>
+          </li>
+          <li>
+            <a href="https://t.me/{{ contactHandle | replace('@', '') }}" target="_blank" rel="noopener noreferrer">
+              Связаться {{ contactHandle }}
+            </a>
+          </li>
+          <li><a href="/privacy">Политика конфиденциальности</a></li>
+          <li><a href="/offer">Правовая информация</a></li>
+          <li><a href="/admin/login">Панель управления</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>{{ footerLegalNotice }}</div>
+      {% if appMode == 'edu' %}
+      <div class="edu-banner">Демонстрационный стенд (APP_MODE=edu) · индексация отключена</div>
+      {% endif %}
+    </div>
+  </div>
+</footer>

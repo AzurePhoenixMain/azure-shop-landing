@@ -1,0 +1,282 @@
+{% extends "layouts/public.njk" %}
+
+{% block content %}
+<section class="hero-stripe">
+  <div class="stripe-mesh" aria-hidden="true"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="hero-kicker">
+        <span class="hero-kicker-dot" aria-hidden="true"></span>
+        <span>Telegram Mini App · Для малого B2C-бизнеса в РФ</span>
+      </div>
+      <h1 class="hero-title">{{ sec('home.hero_title') }}</h1>
+      <p class="hero-subtitle">{{ sec('home.hero_subtitle') }}</p>
+
+      <div class="hero-cta-row">
+        <a
+          class="btn btn-accent btn-pill"
+          href="https://t.me/{{ demoHandle | replace('@', '') }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >{{ sec('home.hero_cta_demo_label', 'Попробовать живое демо') }} ›</a>
+        <a class="btn btn-ghost-ink btn-pill" href="/contacts">
+          {{ sec('home.hero_cta_contact_label', 'Обсудить запуск') }} ›
+        </a>
+      </div>
+
+      <div class="hero-meta-strip">
+        <span class="hero-meta-item"><strong>0%</strong> комиссии с оборота</span>
+        <span class="hero-meta-item"><strong>2–3 дня</strong> запуск</span>
+        <span class="hero-meta-item"><strong>ЮKassa / Т-Касса</strong> СБП и 54-ФЗ</span>
+      </div>
+
+      <p class="demo-note">{{ sec('home.demo_note') }}</p>
+    </div>
+
+    <div class="hero-stage" aria-label="Живая демонстрация Telegram Mini App">
+      <div class="mode-switch" role="tablist" aria-label="Формат демонстрации">
+        <button
+          type="button"
+          class="is-active"
+          data-media-mode="video"
+          role="tab"
+          aria-selected="true"
+        >▶ Видео-демо</button>
+        <button
+          type="button"
+          data-media-mode="screens"
+          role="tab"
+          aria-selected="false"
+        >📱 Экраны</button>
+      </div>
+
+      <div class="phone-wrap">
+        <button
+          type="button"
+          class="screen-nav-btn screen-nav-prev is-hidden"
+          id="screenPrevBtn"
+          aria-label="Предыдущий экран в разделе"
+          aria-hidden="true"
+          tabindex="-1"
+        >‹</button>
+
+        <div class="bezel">
+          <div class="bezel-inner">
+            <video
+              id="heroVideoEl"
+              class="hero-video"
+              src="/assets/demo/hero-demo.mp4"
+              poster="/assets/demo/screen-catalog.webp"
+              autoplay
+              muted
+              loop
+              playsinline
+            ></video>
+            <div id="heroScreensWrap" class="screens-wrap is-hidden" aria-hidden="true">
+              <img
+                id="heroScreenImg"
+                class="screen-img"
+                src="/assets/demo/screen-catalog.webp"
+                width="562"
+                height="1168"
+                alt="Витрина реального магазина Azure Demo Bistro"
+                draggable="false"
+              >
+            </div>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="screen-nav-btn screen-nav-next is-hidden"
+          id="screenNextBtn"
+          aria-label="Следующий экран в разделе"
+          aria-hidden="true"
+          tabindex="-1"
+        >›</button>
+
+        <div class="float-chip">
+          <span>● СБП · ЮKassa / Т-Касса</span>
+          <strong>0% комиссии платформы</strong>
+        </div>
+      </div>
+
+      <div class="screen-pager-slot">
+        <div class="screen-pager is-hidden" id="screenPager" aria-hidden="true">
+          <button type="button" class="screen-pager-btn" data-screen-step="-1" aria-label="Назад">‹</button>
+          <div class="screen-dots" id="screenDots" role="tablist" aria-label="Слайды выбранного раздела"></div>
+          <span class="screen-counter" id="screenCounter">1 / 3</span>
+          <span class="screen-swipe-hint">· свайп</span>
+          <button type="button" class="screen-pager-btn" data-screen-step="1" aria-label="Вперёд">›</button>
+        </div>
+      </div>
+
+      <div class="screen-pills" role="group" aria-label="Переключение разделов приложения">
+        <button type="button" data-screen-pick="catalog">Витрина</button>
+        <button type="button" data-screen-pick="product">Карточка</button>
+        <button type="button" data-screen-pick="checkout">Оплата</button>
+        <button type="button" data-screen-pick="order">Статус заказа</button>
+        <button type="button" data-screen-pick="admin">Админка</button>
+        <button type="button" data-screen-pick="analytics">Аналитика</button>
+      </div>
+      <div class="screen-cap" id="heroScreenCaption" data-default-caption="Реальный рабочий интерфейс {{ demoHandle }}">Реальный рабочий интерфейс {{ demoHandle }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-band" id="features">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Единая система для продаж</div>
+        <h2 class="section-title">Всё работает прямо внутри Telegram</h2>
+        <p class="section-lead">Покупатели не скачивают новое приложение, а вы получаете прямую кассу и полный контроль клиентской базы.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm btn-pill" href="/services">Смотреть услуги ›</a>
+    </div>
+
+    <div class="cards-grid-3 stripe-cards">
+      <article class="st-card">
+        <div class="st-shot st-shot--indigo">
+          <img src="/assets/demo/screen-catalog.webp" alt="Каталог и быстрый чекаут в Telegram Mini App" loading="lazy">
+        </div>
+        <div class="st-card-body">
+          <h3>Витрина и быстрый чекаут</h3>
+          <p>Умный поиск, галерея до 5 фото, платные добавки, промокоды и оформление заказа за 3 касания.</p>
+        </div>
+      </article>
+
+      <article class="st-card">
+        <div class="st-shot st-shot--navy">
+          <img src="/assets/demo/screen-checkout.webp" alt="Оплата СБП и чеки 54-ФЗ" loading="lazy">
+        </div>
+        <div class="st-card-body">
+          <h3>СБП 0,4–0,7% и чеки 54-ФЗ</h3>
+          <p>Деньги идут напрямую в вашу ЮKassa или Т-Кассу с передачей номенклатуры для фискальных чеков ФФД 1.2.</p>
+        </div>
+      </article>
+
+      <article class="st-card">
+        <div class="st-shot st-shot--cyan">
+          <img src="/assets/demo/screen-settings.webp" alt="Управление магазином со смартфона" loading="lazy">
+        </div>
+        <div class="st-card-body">
+          <h3>Управление со смартфона</h3>
+          <p>ПВЗ и доставка, стоп-лист, редактор приветствия /start, одноразовые коды смен и экспорт в Excel/CSV.</p>
+        </div>
+      </article>
+    </div>
+
+    {% if slides.length > 0 %}
+    <div class="carousel-block">
+      <div class="carousel-head-inline">
+        <span class="eyebrow eyebrow-inline">Интерактивный обзор модулей</span>
+      </div>
+      <div class="carousel-shell" id="heroCarousel" data-autoplay="7000">
+        <div class="carousel-viewport">
+          <div class="carousel-track" id="carouselTrack">
+            {% for slide in slides %}
+            <div class="carousel-slide {% if loop.first %}is-active{% endif %}" data-slide-index="{{ loop.index0 }}">
+              <div class="carousel-media">
+                <img src="{{ slide.imageUrl }}" alt="{{ slide.imageAlt }}" loading="{% if loop.first %}eager{% else %}lazy{% endif %}">
+              </div>
+              <div class="carousel-body">
+                <div class="slide-index">0{{ loop.index }} / 0{{ slides.length }}</div>
+                <h3>{{ slide.title }}</h3>
+                <p>{{ slide.description }}</p>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+        </div>
+
+        <div class="carousel-controls">
+          <div class="carousel-dots" role="tablist" aria-label="Слайды преимуществ">
+            {% for slide in slides %}
+            <button
+              type="button"
+              class="carousel-dot {% if loop.first %}is-active{% endif %}"
+              data-carousel-dot="{{ loop.index0 }}"
+              aria-label="Слайд {{ loop.index }}"
+            ></button>
+            {% endfor %}
+          </div>
+          <div class="carousel-arrows">
+            <button type="button" class="icon-btn" id="carouselPrev" aria-label="Предыдущий слайд">←</button>
+            <button type="button" class="icon-btn" id="carouselNext" aria-label="Следующий слайд">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section-navy">
+  <div class="container navy-grid">
+    <div>
+      <div class="eyebrow eyebrow-cyan">Изоляция и права доступа</div>
+      <h2 class="section-title">{{ sec('home.about_title') }}</h2>
+      <div class="prose prose-dark">{{ aboutBodyHtml | safe }}</div>
+
+      <div class="stat-cols">
+        <div class="stat-col">
+          <strong>0%</strong>
+          <span>комиссия платформы с оборота</span>
+        </div>
+        <div class="stat-col">
+          <strong>2–3 дня</strong>
+          <span>типовой запуск под ключ</span>
+        </div>
+        <div class="stat-col">
+          <strong>3 роли</strong>
+          <span>Владелец · Админ · Менеджер</span>
+        </div>
+      </div>
+
+      <div class="hero-cta-row navy-cta-row">
+        <a class="btn btn-cyan btn-pill" href="/services">Посмотреть услуги и условия ›</a>
+        <a class="btn btn-ghost-dark btn-pill" href="/about">О команде</a>
+      </div>
+    </div>
+
+    <div class="dual-phones" aria-label="Экраны админ-панели и аналитики">
+      <img src="/assets/demo/screen-admin.webp" alt="Мобильная админка с 7 разделами и защитой прав" loading="lazy">
+      <img src="/assets/demo/screen-analytics.webp" alt="Тепловая карта заказов 7 на 8 и аналитика выручки" loading="lazy">
+    </div>
+  </div>
+</section>
+
+{% if latestNews.length > 0 %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Журнал и обновления</div>
+        <h2 class="section-title">Последние материалы</h2>
+        <p class="section-lead">Практика запуска магазинов в Telegram, СБП, 54-ФЗ и защита клиентской базы.</p>
+      </div>
+      <a class="btn btn-secondary btn-sm btn-pill" href="/news">Все статьи ›</a>
+    </div>
+
+    <div class="cards-grid-3">
+      {% for item in latestNews %}
+      <article class="card news-card">
+        {% if item.coverUrl %}
+        <div class="news-cover">
+          <img src="{{ item.coverUrl }}" alt="{{ item.coverAlt }}" loading="lazy">
+        </div>
+        {% endif %}
+        <div class="news-meta">{{ item.formattedDate }}</div>
+        <h3><a href="/news/{{ item.slug }}">{{ item.title }}</a></h3>
+        <p>{{ item.excerpt }}</p>
+        <div class="card-footer">
+          <a class="inline-link" href="/news/{{ item.slug }}">Читать статью ›</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

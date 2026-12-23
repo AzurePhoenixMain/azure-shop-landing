@@ -1,0 +1,52 @@
+{% extends "layouts/public.njk" %}
+
+{% block content %}
+<section class="page-header-band">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">Журнал и обновления</div>
+        <h1 class="section-title">Новости и статьи</h1>
+        <p class="section-lead">Обновления Azure Shop, практические разборы запуска и работы с клиентами в Telegram.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+
+    {% if newsItems.length == 0 %}
+    <div class="card">
+      <p>Пока нет опубликованных новостей.</p>
+    </div>
+    {% else %}
+    <div class="cards-grid-3">
+      {% for item in newsItems %}
+      <article class="card news-card">
+        {% if item.coverUrl %}
+        <div class="news-cover">
+          <img src="{{ item.coverUrl }}" alt="{{ item.coverAlt }}" loading="lazy">
+        </div>
+        {% endif %}
+        <div class="news-meta">{{ item.formattedDate }}</div>
+        <h3><a href="/news/{{ item.slug }}">{{ item.title }}</a></h3>
+        <p>{{ item.excerpt }}</p>
+        <div class="card-footer">
+          <a class="inline-link" href="/news/{{ item.slug }}">Читать статью →</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    {% if totalPages > 1 %}
+    <nav class="pagination" aria-label="Страницы новостей">
+      {% for p in range(1, totalPages + 1) %}
+      <a class="btn btn-sm {% if p == page %}btn-primary{% else %}btn-secondary{% endif %}" href="/news?page={{ p }}">{{ p }}</a>
+      {% endfor %}
+    </nav>
+    {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

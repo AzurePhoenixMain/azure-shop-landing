@@ -1,0 +1,41 @@
+{% extends "layouts/public.njk" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="about-hero">
+      <div>
+        <div class="eyebrow">О команде и подходе</div>
+        <h1 class="section-title">{{ sec('about.title', 'О нас') }}</h1>
+        <p class="section-lead">{{ sec('about.lead') }}</p>
+        <div class="hero-cta-row">
+          <a
+            class="btn btn-accent"
+            href="https://t.me/{{ demoHandle | replace('@', '') }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Проверить живое демо →</a>
+          <a class="btn btn-secondary" href="/contacts">Связаться с нами</a>
+        </div>
+      </div>
+
+      <div class="team-photo-frame">
+        <img src="{{ teamPhotoUrl }}" alt="{{ teamPhotoAlt }}">
+      </div>
+    </div>
+
+    <div class="about-body-grid">
+      <div class="prose">
+        {{ aboutBodyHtml | safe }}
+      </div>
+
+      <aside class="principles-box">
+        <h2>Принципы работы</h2>
+        <div class="prose">
+          {{ principlesHtml | safe }}
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}
