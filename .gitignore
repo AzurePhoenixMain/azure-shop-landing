@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment & secrets (never commit real secrets!)
+.env
+.env.*
+!.env.example
+
+# Private local notes, ops runbooks, backups
+.local/
+
+# Runtime uploaded media & local DB volumes
+uploads/
+data/
+pgdata/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
