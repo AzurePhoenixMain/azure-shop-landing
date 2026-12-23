@@ -1,0 +1,15 @@
+{% extends "layouts/public.njk" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <article class="card">
+      <h1 class="section-title">{{ heading }}</h1>
+      <div class="prose">{{ contentHtml | safe }}</div>
+      <div class="hero-cta-row">
+        <a class="btn btn-secondary" href="/">← Вернуться на главную</a>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

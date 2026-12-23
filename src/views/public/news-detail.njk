@@ -1,0 +1,34 @@
+{% extends "layouts/public.njk" %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a href="/">Главная</a> / <a href="/news">Новости</a> / <span>{{ post.title }}</span>
+    </nav>
+
+    <article class="card">
+      <div class="news-meta">{{ post.formattedDate }}</div>
+      <h1 class="section-title">{{ post.title }}</h1>
+      {% if post.coverUrl %}
+      <div class="news-cover">
+        <img src="{{ post.coverUrl }}" alt="{{ post.coverAlt }}">
+      </div>
+      {% endif %}
+      <div class="prose">
+        {{ post.bodyHtml | safe }}
+      </div>
+      <div class="hero-cta-row">
+        <a
+          class="btn btn-accent"
+          href="https://t.me/{{ demoHandle | replace('@', '') }}"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Проверить в живом демо {{ demoHandle }} →</a>
+        <a class="btn btn-secondary" href="/contacts">Задать вопрос</a>
+        <a class="btn btn-secondary" href="/news">← Ко всем статьям</a>
+      </div>
+    </article>
+  </div>
+</section>
+{% endblock %}

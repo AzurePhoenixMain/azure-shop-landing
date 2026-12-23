@@ -1,0 +1,60 @@
+<header class="site-header {% if activeNav == 'home' %}site-header--hero{% endif %}" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <span class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <rect width="28" height="28" rx="8" fill="#533AFD"/>
+          <path d="M8.5 19.5L14 7.5L19.5 19.5H16.6L14 13.4L11.4 19.5H8.5Z" fill="#FFFFFF"/>
+          <circle cx="14" cy="18.2" r="2" fill="#00D4FF"/>
+        </svg>
+      </span>
+      <span>Azure Shop</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Основная навигация">
+      <a class="nav-link {% if activeNav == 'home' %}is-active{% endif %}" href="/">Главная</a>
+      <a class="nav-link {% if activeNav == 'services' %}is-active{% endif %}" href="/services">Услуги</a>
+      <a class="nav-link {% if activeNav == 'about' %}is-active{% endif %}" href="/about">О нас</a>
+      <a class="nav-link {% if activeNav == 'news' %}is-active{% endif %}" href="/news">Новости</a>
+      <a class="nav-link {% if activeNav == 'contacts' %}is-active{% endif %}" href="/contacts">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <a
+        class="btn btn-header-cta btn-sm header-cta"
+        href="https://t.me/{{ demoHandle | replace('@', '') }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >Открыть демо ›</a>
+
+      <button
+        type="button"
+        class="burger-btn"
+        id="burgerBtn"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mobileMenu"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Мобильное меню">
+    <a class="nav-link {% if activeNav == 'home' %}is-active{% endif %}" href="/">Главная</a>
+    <a class="nav-link {% if activeNav == 'services' %}is-active{% endif %}" href="/services">Услуги</a>
+    <a class="nav-link {% if activeNav == 'about' %}is-active{% endif %}" href="/about">О нас</a>
+    <a class="nav-link {% if activeNav == 'news' %}is-active{% endif %}" href="/news">Новости</a>
+    <a class="nav-link {% if activeNav == 'contacts' %}is-active{% endif %}" href="/contacts">Контакты</a>
+    <a
+      class="btn btn-accent btn-sm"
+      href="https://t.me/{{ demoHandle | replace('@', '') }}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >Открыть демо {{ demoHandle }} ›</a>
+  </nav>
+</header>
