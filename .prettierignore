@@ -1,0 +1,8 @@
+node_modules
+dist
+drizzle
+uploads
+coverage
+.local
+docs
+pnpm-lock.yaml
