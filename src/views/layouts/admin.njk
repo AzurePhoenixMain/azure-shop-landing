@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  {% if csrfToken %}
+  <meta name="csrf-token" content="{{ csrfToken }}">
+  {% endif %}
+  <title>{{ pageTitle }}</title>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/public.css">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <a class="brand" href="/admin">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <rect width="28" height="28" rx="8" fill="#533AFD"/>
+            <path d="M8.5 19.5L14 7.5L19.5 19.5H16.6L14 13.4L11.4 19.5H8.5Z" fill="#FFFFFF"/>
+            <circle cx="14" cy="18.2" r="2" fill="#00D4FF"/>
+          </svg>
+        </span>
+        <span>Azure CMS</span>
+      </a>
+
+      <nav class="admin-nav" aria-label="Разделы админки">
+        <div class="admin-nav-group">Контент сайта</div>
+        <a class="{% if activeAdminNav == 'dashboard' %}is-active{% endif %}" href="/admin">Обзор</a>
+        <a class="{% if activeAdminNav == 'content' %}is-active{% endif %}" href="/admin/content">Страницы и тексты</a>
+        <a class="{% if activeAdminNav == 'carousel' %}is-active{% endif %}" href="/admin/carousel">Карусель</a>
+        <a class="{% if activeAdminNav == 'services' %}is-active{% endif %}" href="/admin/services">Услуги</a>
+        <a class="{% if activeAdminNav == 'news' %}is-active{% endif %}" href="/admin/news">Новости</a>
+        <a class="{% if activeAdminNav == 'media' %}is-active{% endif %}" href="/admin/media">Медиафайлы</a>
+
+        <div class="admin-nav-group">Клиенты</div>
+        <a class="{% if activeAdminNav == 'leads' %}is-active{% endif %}" href="/admin/leads">Заявки</a>
+
+        <div class="admin-nav-group">Система</div>
+        <a class="{% if activeAdminNav == 'security' %}is-active{% endif %}" href="/admin/security">Безопасность</a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <div><strong>{{ adminUser.displayName }}</strong> ({{ adminUser.login }})</div>
+        <a href="/" target="_blank" rel="noopener noreferrer">Открыть сайт ↗</a>
+        <a href="/api-docs" target="_blank" rel="noopener noreferrer">Swagger API Docs ↗</a>
+        <button type="button" class="btn btn-ghost-dark btn-sm" id="logoutBtn">Выйти</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <div class="toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h1>Карусель на главной</h1>
+  <a class="btn btn-secondary btn-sm" href="/admin/media">Загрузить картинку</a>
+</div>
+
+{% if activeCount < 3 %}
+<div class="alert alert-danger">Внимание: активных слайдов меньше 3 (сейчас {{ activeCount }}). Рекомендуется держать 3 активных слайда.</div>
+{% endif %}
+
+<div class="admin-card-stack">
+  {% for slide in slides %}
+  <form class="card js-slide-form" data-slide-id="{{ slide.id }}">
+    <div class="cards-grid-2">
+      <div>
+        <div class="admin-slide-preview">
+          <img src="{{ slide.imageUrl }}" alt="{{ slide.imageAlt }}">
+        </div>
+      </div>
+      <div>
+        <div class="form-group">
+          <label class="form-label">Заголовок слайда</label>
+          <input class="form-control" name="title" type="text" value="{{ slide.title }}" required maxlength="160">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Описание</label>
+          <textarea class="form-control" name="description" rows="3" required maxlength="1000">{{ slide.description }}</textarea>
+        </div>
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Изображение</label>
+            <select class="form-control" name="mediaId">
+              {% for m in mediaList %}
+              <option value="{{ m.id }}" {% if m.id == slide.mediaId %}selected{% endif %}>{{ m.originalName }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Порядок</label>
+            <input class="form-control" name="sortOrder" type="number" min="0" value="{{ slide.sortOrder }}">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-row">
+            <input name="isActive" type="checkbox" {% if slide.isActive %}checked{% endif %}>
+            <span>Показывать на сайте</span>
+          </label>
+        </div>
+        <div class="inline-row">
+          <button class="btn btn-primary btn-sm" type="submit">Сохранить слайд</button>
+          <button class="btn btn-danger btn-sm js-delete-slide" type="button" data-slide-id="{{ slide.id }}">Удалить</button>
+        </div>
+      </div>
+    </div>
+  </form>
+  {% endfor %}
+
+  <form class="card" id="createSlideForm">
+    <h2>Добавить новый слайд</h2>
+    <div class="form-grid-2">
+      <div class="form-group">
+        <label class="form-label">Заголовок *</label>
+        <input class="form-control" name="title" type="text" required maxlength="160">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Изображение *</label>
+        <select class="form-control" name="mediaId" required>
+          {% for m in mediaList %}
+          <option value="{{ m.id }}">{{ m.originalName }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Описание *</label>
+      <textarea class="form-control" name="description" rows="2" required maxlength="1000"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Порядок</label>
+      <input class="form-control" name="sortOrder" type="number" min="0" value="4">
+    </div>
+    <button class="btn btn-primary btn-sm" type="submit">Создать слайд</button>
+  </form>
+</div>
+{% endblock %}

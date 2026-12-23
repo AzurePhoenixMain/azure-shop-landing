@@ -1,0 +1,48 @@
+{% extends "layouts/admin.njk" %}
+
+{% block content %}
+<div class="admin-topbar">
+  <h1>Новости и блог</h1>
+  <a class="btn btn-accent btn-sm" href="/admin/news/new">+ Создать новость</a>
+</div>
+
+<div class="filter-bar">
+  <a class="filter-pill {% if statusFilter == 'all' %}is-active{% endif %}" href="/admin/news?status=all">Все</a>
+  <a class="filter-pill {% if statusFilter == 'published' %}is-active{% endif %}" href="/admin/news?status=published">Опубликовано</a>
+  <a class="filter-pill {% if statusFilter == 'draft' %}is-active{% endif %}" href="/admin/news?status=draft">Черновики</a>
+</div>
+
+<div class="admin-table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Заголовок</th>
+        <th>Slug</th>
+        <th>Статус</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if newsItems.length == 0 %}
+      <tr><td colspan="5">Новостей по выбранному фильтру нет.</td></tr>
+      {% else %}
+      {% for item in newsItems %}
+      <tr>
+        <td>{{ item.id }}</td>
+        <td><strong>{{ item.title }}</strong></td>
+        <td><code>{{ item.slug }}</code></td>
+        <td><span class="badge badge-{{ item.status }}">{{ item.statusLabel }}</span></td>
+        <td>
+          <div class="inline-row">
+            <a class="btn btn-secondary btn-sm" href="/admin/news/{{ item.id }}">Редактировать</a>
+            <button type="button" class="btn btn-danger btn-sm js-delete-news" data-news-id="{{ item.id }}">Удалить</button>
+          </div>
+        </td>
+      </tr>
+      {% endfor %}
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
